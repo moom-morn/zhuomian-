@@ -37,7 +37,7 @@ Vue 入口是 `src/App.vue`，事件队列在 `src/useActivity.ts`。Rust 后端
 
 ## 发布包与素材制作
 
-[GitHub Releases](https://github.com/moom-morn/zhuomian-/releases) 中的 `Mochi-Walk-*` 包含「迎面走来」等三个模板，`Mochi-Windows-*` 和 `Mochi-macOS-*` 为旧版双模板包。
+[GitHub Releases](https://github.com/moom-morn/zhuomian-/releases) 中下载对应平台的 `Mochi-v0.4.0-*` 压缩包，包含三个模板、大小调整和道路设置。
 
 以下命令在仓库根目录执行，使用 Python 3 和 Pillow（验证版本 11.3.0，需支持动画 WebP）。脚本会覆盖对应素材，建议在干净的工作副本中运行。普通应用构建不需要执行这些步骤。
 
