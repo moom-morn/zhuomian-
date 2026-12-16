@@ -32,3 +32,29 @@ npm run package -- --bundles nsis # 在 Windows 上
 ```
 
 Vue 入口是 `src/App.vue`，事件队列在 `src/useActivity.ts`。Rust 后端在 `src-tauri/src`。`public/pets` 内含三套模板的预渲染素材，替换原始 JPG 不会自动更新它们。`legacy-swift` 保留旧版和原始绘制代码，运行新版不需要它。避免同时运行新旧版本。
+
+## 发布包与素材制作
+
+[GitHub Releases](https://github.com/moom-morn/zhuomian-/releases) 中的 `Mochi-Walk-*` 包含「迎面走来」等三个模板，`Mochi-Windows-*` 和 `Mochi-macOS-*` 为旧版双模板包。
+
+以下命令在仓库根目录执行，使用 Python 3 和 Pillow（验证版本 11.3.0，需支持动画 WebP）。脚本会覆盖对应素材，建议在干净的工作副本中运行。普通应用构建不需要执行这些步骤。
+
+```sh
+python3 -m pip install Pillow==11.3.0
+# 从 .local/walk/body.png 生成走路动画、静止图和预览
+python3 scripts/assets/make.py
+# 从仓库已有的 .local/frames 帧导出猫咪和照片模板
+python3 scripts/assets/export.py
+# 生成历史合成图。使用仓库中的裁剪 JPEG，脸部像素可能与历史结果略有不同
+python3 scripts/assets/compose.py
+```
+
+如需重新绘制猫咪和照片模板的 880 张原始帧，在 macOS 上安装 Swift 命令行工具后执行以下命令。
+
+```sh
+swiftc -import-objc-header legacy-swift/Notifications.h \
+  legacy-swift/Activity.swift legacy-swift/Cat.swift scripts/assets/main.swift \
+  -o .local/render-frames
+.local/render-frames
+python3 scripts/assets/export.py
+```
