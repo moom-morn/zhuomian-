@@ -12,6 +12,8 @@ type Activity = keyof typeof titles
 export function useActivity() {
   const saved = localStorage.getItem('skin')
   const skin = shallowRef<'cat' | 'photo' | 'walk'>(saved === 'cat' || saved === 'photo' ? saved : 'walk')
+  type RoadSettings = [boolean, 'left' | 'center' | 'right']
+  const road = shallowRef<RoadSettings>([true, 'center'])
   const sleeping = shallowRef(false)
   const background = shallowRef<Activity>('idle')
   const foreground = shallowRef<Activity | null>(null)
@@ -36,6 +38,7 @@ export function useActivity() {
   }
 
   const subscriptions = [
+    listen<RoadSettings>('road-changed', ({ payload }) => { road.value = payload }),
     listen<Activity>('background', ({ payload }) => { background.value = payload }),
     listen<Activity>('notification', ({ payload }) => {
       if (sleeping.value) return
@@ -54,6 +57,7 @@ export function useActivity() {
       }
     }),
   ]
+  void invoke<RoadSettings>('road_settings').then(settings => { road.value = settings })
   watch(action, (value, previous) => {
     if (value === 'codex' || previous === 'codex') void invoke('run_to_cursor', { active: value === 'codex' })
   })
@@ -61,5 +65,5 @@ export function useActivity() {
     clearTimeout(timeout)
     for (const subscription of subscriptions) void subscription.then(stop => stop())
   })
-  return { skin, action, bubble, pet }
+  return { skin, action, bubble, pet, road }
 }
