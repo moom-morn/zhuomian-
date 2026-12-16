@@ -1,0 +1,17 @@
+{
+  "productName": "小橘",
+  "version": "0.3.0",
+  "identifier": "local.desktop.MochiCat",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [{"title":"小橘", "width":180, "height":210, "decorations":false, "shadow":false, "transparent":true, "alwaysOnTop":true, "visibleOnAllWorkspaces":true, "skipTaskbar":true, "resizable":false, "visible":false, "focus":false, "acceptFirstMouse":true}],
+    "security": {"csp":"default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'", "capabilities":[{"identifier":"main", "windows":["main"], "permissions":["core:event:allow-listen","core:event:allow-unlisten","core:window:allow-start-dragging"]}]}
+  },
+  "bundle": {"active":true,"icon":["icons/icon.png","icons/icon.icns","icons/icon.ico"],"macOS":{"minimumSystemVersion":"13.0"}}
+}
